@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SomaBuddy AI V2 - Ghost Tutor That Never Sleeps | Built with Kiro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0f0528;color:white}
+header{text-align:center;padding:24px 14px;background:linear-gradient(135deg,#4a1d8f,#ff6b00,#7b2ff7);border-bottom:3px solid #ffcc00}
+.ghost{font-size:72px;animation:float 2s infinite;filter:drop-shadow(0 0 20px #ff6b00)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+h1{font-size:30px;margin:8px 0;text-shadow:0 2px 10px #000}
+.kiro-badge{background:#fff;color:#4a1d8f;padding:7px 14px;border-radius:20px;font-weight:900;display:inline-block;margin:4px;font-size:13px}
+.tag{background:#ff6b00;padding:6px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin:4px}
+.xp-box{background:rgba(0,0,0,.35);padding:10px;border-radius:12px;margin:12px auto;max-width:340px}
+.xp-bar{background:#333;height:10px;border-radius:10px;overflow:hidden;margin-top:6px}
+.xp-fill{background:linear-gradient(90deg,#ffcc00,#ff6b00);height:100%;width:20%}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+button{border:0;padding:13px 16px;border-radius:14px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#ff6b00,#ff2d55);color:white;font-size:15px;box-shadow:0 4px 15px rgba(255,107,0,.5)}
+button.sec{background:#2a1656;color:white;border:1.5px solid #a78bfa;box-shadow:none}
+.card{background:#1e1145;margin:12px;padding:18px;border-radius:18px;border:2px solid #4a1d8f;box-shadow:0 8px 25px rgba(0,0,0,.4)}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:0;font-size:15px}
+textarea{min-height:110px}
+.msg{background:#2a1656;padding:12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;line-height:1.5}
+.hidden{display:none}
+footer{text-align:center;padding:18px;font-size:13px;opacity:.95;line-height:1.6}
+.win{background:#ffcc00;color:#000;padding:10px;border-radius:12px;font-weight:900;text-align:center;margin:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="ghost">👻</div>
+<h1>SomaBuddy AI V2</h1>
+<p><b>The Ghost Tutor That Never Sleeps</b></p>
+<div class="kiro-badge">⚡ BUILT WITH KIRO • SPEC-DRIVEN DEVELOPMENT</div>
+<br>
+<span class="tag">KCSE • English • Sheng • Kiswahili</span>
+<div class="xp-box">
+⭐ XP: <b id="xp">0</b> | 🔥 Streak: <b>1 day</b> | 🏆 Level: Ghost Master
+<div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+<p style="font-size:12px">Powered by Kiro AI • Kiroween Hackathon • Resurrection Category</p>
+</div>
+</header>
+
+<div class="win">🏆 KIROWEEN 2026 • RESURRECTION • VOTE FOR SOMABUDDY 👻</div>
+
+<nav>
+<button onclick="show('chat')">💬 Chat</button>
+<button onclick="show('quiz')">📝 Quiz</button>
+<button onclick="show('flash')">📚 Flashcards</button>
+<button onclick="show('mark')">✍️ Mark My Answer</button>
+<button onclick="show('plan')">📅 Study Plan</button>
+<button onclick="show('parent')">👩‍👦 Parent Report</button>
+<button onclick="show('ghost')">👻 Ghost Exam</button>
+</nav>
+
+<div id="chat" class="card">
+<h2>💬 Ask Ghost Tutor</h2>
+<p>Built with Kiro Specs. Ask anything KCSE!</p>
+<select id="mode">
+<option>Simple English</option>
+<option>Sheng</option>
+<option>Kiswahili</option>
+<option>KCSE Exam Style</option>
+</select>
+<input id="q" placeholder="Ask e.g. Explain photosynthesis...">
+<button onclick="ask()">Ask Ghost 👻</button>
+<div id="ans" class="msg">Ghost is awake... ask me anything! I never sleep, just like Kiro! 👻</div>
+<button class="sec" onclick="speak()">🔊 Hear Answer</button>
+</div>
+
+<div id="quiz" class="card hidden">
+<h2>📝 KCSE Quiz - Earn XP!</h2>
+<select id="subj"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Maths</option><option>English</option></select>
+<button onclick="newQuiz()">Start 5-Question Quiz</button>
+<div id="quizBox"></div>
+<div id="quizScore" class="msg"></div>
+</div>
+
+<div id="flash" class="card hidden">
+<h2>📚 Flashcards</h2>
+<p id="cardText" class="msg">Click flip to learn!</p>
+<button onclick="flip()">🔄 Flip Card</button>
+<button class="sec" onclick="nextCard()">Next ➡️</button>
+</div>
+
+<div id="mark" class="card hidden">
+<h2>✍️ AI Past Paper Marker</h2>
+<p>Marked like a real KCSE examiner, powered by Kiro specs.</p>
+<textarea id="myAns" placeholder="Paste your KCSE answer here..."></textarea>
+<button onclick="markAns()">Mark Like KCSE Examiner</button>
+<div id="markRes" class="msg"></div>
+</div>
+
+<div id="plan" class="card hidden">
+<h2>📅 AI 7-Day Study Plan</h2>
+<input id="nowGrade" placeholder="Current grade e.g. B+">
+<input id="target" placeholder="Target grade e.g. A">
+<button onclick="makePlan()">Create My Plan</button>
+<div id="planRes" class="msg"></div>
+</div>
+
+<div id="parent" class="card hidden">
+<h2>👩‍👦 Parent Report For Mum</h2>
+<button onclick="parentReport()">Generate Report For Mum</button>
+<div id="parentRes" class="msg"></div>
+<button class="sec" onclick="copyReport()">📋 Copy Report</button>
+</div>
+
+<div id="ghost" class="card hidden">
+<h2>👻 Ghost Exam Mode</h2>
+<p>Questions appear like ghosts! Spooky, fun, timed. Dare to try?</p>
+<button onclick="ghostMode()">Start Ghost Exam 👻</button>
+<div id="ghostBox" class="msg"></div>
+</div>
+
+<footer>
+<b>Built & Innovated by Christian Lee #Chriskaru from Nairobi, Kenya</b><br>
+Built with <b>Kiro</b> • Kiro Spec-Driven Development • .kiro/specs/somabuddy-v2<br>
+For Kiroween Hackathon 2026 • Resurrection Category • #Kiroween #BuiltWithKiro<br>
+👻 The Ghost Tutor That Never Sleeps — Made in Nairobi for all of Kenya 🇰🇪
+</footer>
+
+<script>
+let xp = parseInt(localStorage.getItem('xp') || 0);
+function updateXP(){
+  document.getElementById('xp').innerText = xp;
+  document.getElementById('xpFill').style.width = Math.min(100, xp) + '%';
+}
+updateXP();
+let cards = [
+  ["Photosynthesis","Process where plants use sunlight + water + CO2 to make food + oxygen."],
+  ["Mitochondria","Powerhouse of the cell - makes energy."],
+  ["Acid + Base","Acid + Base -> Salt + Water"],
+  ["Pythagoras","a² + b² = c² for right triangles"],
+  ["Noun","A naming word - person, place or thing."]
+];
+let ci = 0, flipped = false;
+function show(id){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function addXP(n){
+  xp += n; localStorage.setItem('xp', xp); updateXP();
+}
+async function ask(){
+  let q = document.getElementById('q').value;
+  if(!q) return alert('Ask a question first!');
+  let mode = document.getElementById('mode').value;
+  let box = document.getElementById('ans');
+  box.innerText = '👻 Ghost is thinking... Built with Kiro...';
+  try{
+    let r = await fetch('https://text.pollinations.ai/' + encodeURIComponent('You are SomaBuddy Ghost Tutor for KCSE Kenya. Answer in ' + mode + '. Question: ' + q));
+    let t = await r.text();
+    box.innerText = t; addXP(10);
+  }catch(e){
+    box.innerText = 'Offline mode: ' + q + ' - Think: Definition? Example? KCSE answer? Try again with internet for AI answer.';
+  }
+}
+function speak(){
+  let t = document.getElementById('ans').innerText;
+  speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+}
+let quizQ = [
+  ["What is the powerhouse of the cell?","Mitochondria","Nucleus","Ribosome","Chloroplast",0],
+  ["H2O is?","Water","Salt","Acid","Oxygen",0],
+  ["2 + 2 x 3 = ?","8","10","12","6",0],
+  ["What gas do plants absorb?","CO2","Oxygen","Nitrogen","Hydrogen",0],
+  ["Capital of Kenya?","Nairobi","Kisumu","Mombasa","Nakuru",0]
+];
+let qi = 0, score = 0;
+function newQuiz(){ qi = 0; score = 0; showQ(); }
+function showQ(){
+  if(qi >= quizQ.length){
+    document.getElementById('quizScore').innerText = 'Done! Score: ' + score + '/5. You earned +' + score*10 + ' XP!';
+    addXP(score*10); return;
+  }
+  let q = quizQ[qi];
+  let h = '<b>Q' + (qi+1) + ': ' + q[0] + '</b><br>';
+  for(let i=1;i<=4;i++){
+    h += '<button class="sec" style="margin:4px" onclick="checkAns(' + i + ')">' + q[i] + '</button><br>';
+  }
+  document.getElementById('quizBox').innerHTML = h;
+}
+function checkAns(i){
+  if(i-1 === quizQ[qi][5]){ score++; alert('Correct! +10 XP 👻'); }
+  else{ alert('Not quite - correct was: ' + quizQ[qi][quizQ[qi][5]+1]); }
+  qi++; showQ();
+}
+function flip(){
+  flipped = !flipped;
+  document.getElementById('cardText').innerText = flipped ? cards[ci][1] : cards[ci][0] + ' - Click Flip!';
+}
+function nextCard(){
+  ci = (ci+1) % cards.length; flipped = false;
+  document.getElementById('cardText').innerText = cards[ci][0] + ' - Click Flip!';
+}
+async function markAns(){
+  let a = document.getElementById('myAns').value;
+  if(!a) return alert('Paste your answer!');
+  let box = document.getElementById('markRes');
+  box.innerText = 'Examiner is marking...';
+  try{
+    let r = await fetch('https://text.pollinations.ai/' + encodeURIComponent('Mark this KCSE answer like a KCSE examiner, give score /20, strengths, corrections, feedback: ' + a));
+    box.innerText = await r.text();
+  }catch(e){
+    box.innerText = 'Offline Marking: Length: ' + a.length + ' chars. Tip: Add definition + example + explanation = full marks. Score estimate: ' + (a.length>200?'15/20':'10/20');
+  }
+}
+function makePlan(){
+  let n = document.getElementById('nowGrade').value || 'B+';
+  let t = document.getElementById('target').value || 'A';
+  document.getElementById('planRes').innerText = 'Your 7-Day Plan: ' + n + ' -> ' + t + '\nDay 1: Biology - Cell + Photosynthesis\nDay 2: Chemistry - Acids & Bases\nDay 3: Physics - Motion\nDay 4: Maths - Algebra + Pythagoras\nDay 5: English - Essay + Comprehension\nDay 6: Past Paper Practice - Timed\nDay 7: Review Mistakes + Rest. You got this! 👻';
+  addXP(20);
+}
+function parentReport(){
+  document.getElementById('parentRes').innerText = 'PARENT REPORT - SomaBuddy AI V2\nStudent: Christian Lee #Chriskaru - Nairobi, Kenya\nToday XP: ' + xp + '\nStreak: 1 day\nStudied: Chat, Quiz, Flashcards\nBuilt with Kiro for Kiroween Hackathon\nMessage for Mum: Your son is studying hard, even at night. The Ghost Tutor is helping him. Thank you for supporting him!';
+}
+function copyReport(){
+  navigator.clipboard.writeText(document.getElementById('parentRes').innerText);
+  alert('Copied! Send to Mum on WhatsApp!');
+}
+function ghostMode(){
+  let q = quizQ[Math.floor(Math.random()*quizQ.length)];
+  document.getElementById('ghostBox').innerText = '👻 GHOST QUESTION: ' + q[0] + '\nOptions: ' + q.slice(1,5).join(' | ') + '\nAnswer in your head in 60 seconds... Brave! +20 XP';
+  addXP(20);
+}
+</script>
+</body>
+</html>
