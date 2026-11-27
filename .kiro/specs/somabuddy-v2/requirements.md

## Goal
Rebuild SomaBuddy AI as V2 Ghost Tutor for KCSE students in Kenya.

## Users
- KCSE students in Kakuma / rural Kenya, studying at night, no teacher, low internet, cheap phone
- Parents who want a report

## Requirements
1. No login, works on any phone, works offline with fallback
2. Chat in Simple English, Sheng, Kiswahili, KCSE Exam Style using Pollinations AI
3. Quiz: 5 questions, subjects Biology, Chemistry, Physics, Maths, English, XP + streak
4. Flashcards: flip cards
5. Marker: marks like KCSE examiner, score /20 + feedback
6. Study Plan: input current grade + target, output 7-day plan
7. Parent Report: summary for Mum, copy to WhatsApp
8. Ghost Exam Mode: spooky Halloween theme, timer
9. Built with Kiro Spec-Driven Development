@@ -1,0 +1,19 @@
+# Requirements - SomaBuddy AI V2
+
+## Goal
+Rebuild SomaBuddy AI as V2 Ghost Tutor for KCSE students in Kenya.
+
+## Users
+- KCSE students in Kakuma / rural Kenya, studying at night, no teacher, low internet, cheap phone
+- Parents who want a report
+
+## Requirements
+1. No login, works on any phone, works offline with fallback
+2. Chat in Simple English, Sheng, Kiswahili, KCSE Exam Style using Pollinations AI
+3. Quiz: 5 questions, subjects Biology, Chemistry, Physics, Maths, English, XP + streak
+4. Flashcards: flip cards
+5. Marker: marks like KCSE examiner, score /20 + feedback
+6. Study Plan: input current grade + target, output 7-day plan
+7. Parent Report: summary for Mum, copy to WhatsApp
+8. Ghost Exam Mode: spooky Halloween theme, timer
+9. Built with Kiro Spec-Driven Development
